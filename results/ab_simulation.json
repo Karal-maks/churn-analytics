@@ -1,0 +1,32 @@
+{
+  "eligible": 1758,
+  "p0": 0.540386803185438,
+  "mde": 0.0667617755906334,
+  "operating_characteristics": [
+    {
+      "assumed_save_rate": 0.0,
+      "expected_churn_reduction": 0.0,
+      "rejection_rate": 0.06
+    },
+    {
+      "assumed_save_rate": 0.05,
+      "expected_churn_reduction": 0.027,
+      "rejection_rate": 0.209
+    },
+    {
+      "assumed_save_rate": 0.1,
+      "expected_churn_reduction": 0.054,
+      "rejection_rate": 0.604
+    },
+    {
+      "assumed_save_rate": 0.2,
+      "expected_churn_reduction": 0.108,
+      "rejection_rate": 0.995
+    }
+  ],
+  "peeking": {
+    "final_only": 0.0475,
+    "any_look": 0.1525,
+    "bonferroni": 0.033
+  }
+}

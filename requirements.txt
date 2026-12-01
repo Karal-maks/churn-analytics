@@ -1,0 +1,12 @@
+pandas
+numpy
+sqlalchemy
+psycopg[binary]
+openpyxl
+scikit-learn
+scipy
+statsmodels
+lightgbm
+matplotlib
+streamlit
+pytest

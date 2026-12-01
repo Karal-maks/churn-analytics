@@ -1,0 +1,23 @@
+{
+  "features": [
+    "recency_days",
+    "tenure_days",
+    "frequency_total",
+    "frequency_90d",
+    "frequency_30d",
+    "monetary_total",
+    "monetary_90d",
+    "avg_order_value",
+    "avg_gap_days",
+    "std_gap_days",
+    "recency_gap_ratio",
+    "n_products",
+    "monetary_prev90d",
+    "n_returns",
+    "is_uk"
+  ],
+  "snapshots": [
+    "2011-08-01",
+    "2011-09-01"
+  ]
+}
