@@ -69,7 +69,8 @@ tab_customer, tab_decision, tab_perf = st.tabs(["Customer", "Decision", "Model p
 with tab_customer:
     c1, c2, c3 = st.columns(3)
     c1.metric("Model score", f"{score:.2f}")
-    c2.metric("Riskier than", f"{percentile_rank(score, sub['score'].to_numpy()):.0f}% of customers")
+    rank = int((sub["score"] > score).sum()) + 1
+    c2.metric("Risk rank in this snapshot", f"#{rank} of {len(sub)}")
     if reveal:
         c3.metric("What happened", "churned" if int(row["churned"]) == 1 else "bought again")
     else:
@@ -90,7 +91,9 @@ with tab_customer:
                    "Correlated features share credit, so treat single bars with care.")
     with right:
         st.subheader("Feature values")
-        table = pd.DataFrame({"feature": features, "value": row[features].astype(float).to_numpy(),
+        raw = row[features].astype(float).to_numpy()
+        table = pd.DataFrame({"feature": features,
+                              "value": ["missing (too few orders)" if np.isnan(v) else f"{v:,.2f}" for v in raw],
                               "contribution": shap})
         st.dataframe(table.iloc[np.argsort(-np.abs(shap))])
 
